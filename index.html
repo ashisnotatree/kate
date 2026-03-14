@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Katherine Beckett, Ph.D. | OEB Harvard</title>
+  <link rel="icon" type="image/png" href="web_samples/Harvard_University_shield.svg.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --harvard-red: #a51c30;
+      --harvard-blue: #1b3a6c;
+    }
+
+    body {
+      font-family: 'Open Sans', Arial, sans-serif;
+      font-size: 15px;
+      color: #333;
+      background: #fff;
+    }
+
+    /* Global link defaults — external links get red→blue hover */
+    a {
+      color: var(--harvard-red);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    a:hover {
+      color: var(--harvard-blue);
+      text-decoration: none;
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: #fff;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .header-inner {
+      max-width: none;
+      padding: 36px 90px 20px 90px;
+      display: flex;
+      align-items: flex-end;
+      gap: 18px;
+    }
+
+    .logo-group {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-shrink: 0;
+    }
+
+    .logo-group a.harvard-link {
+      display: flex;
+      align-items: center;
+    }
+
+    .logo-group img.harvard-logo {
+      height: 58px;
+      width: auto;
+    }
+
+    .logo-divider {
+      width: 1px;
+      height: 48px;
+      background: #bbb;
+      flex-shrink: 0;
+    }
+
+    .dept-name {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.15rem;
+      font-weight: 500;
+      color: #1a1a1a;
+      line-height: 1.3;
+      letter-spacing: 0.01em;
+      max-width: 220px;
+      transition: color 0.2s ease;
+    }
+
+    .dept-name:hover {
+      color: var(--harvard-red);
+    }
+
+    /* ── MAIN NAV ── */
+    nav {
+      margin-left: auto;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 0;
+      align-items: center;
+    }
+
+    nav ul li a {
+      display: block;
+      position: relative;
+      padding: 6px 18px 12px;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: #777;
+      white-space: nowrap;
+      transition: color 0.2s ease;
+    }
+
+    /* Thin red underline — always present but thin */
+    nav ul li a::after {
+      content: '';
+      position: absolute;
+      bottom: 4px;
+      left: 12px;
+      right: 12px;
+      height: 1.5px;
+      background: var(--harvard-red);
+      transition: height 0.2s ease, bottom 0.2s ease;
+    }
+
+    /* Hover: thicker line + slight lift */
+    nav ul li a:hover {
+      color: var(--harvard-red);
+    }
+
+    nav ul li a:hover::after {
+      height: 3px;
+      bottom: 3px;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: #fff;
+      padding: 80px 0 0 0;
+      max-width: none;
+      margin: 0;
+    }
+
+    .hero h1 {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 4rem;
+      font-weight: 900;
+      color: #1a1a1a;
+      letter-spacing: -0.02em;
+      margin-left: 178px;
+    }
+
+    .hero-divider {
+      height: 20px;
+      background: #1a1a1a;
+      margin: 36px 158px 0;
+    }
+
+    /* ── PROFILE SECTION ── */
+    .profile-section {
+      max-width: none;
+      margin: 0;
+      padding: 70px 220px 0 355px;
+      display: grid;
+      grid-template-columns: 185px 1fr 200px;
+      gap: 36px;
+      align-items: start;
+    }
+
+    /* Left: photo with large offset solid shadow (bottom-left) */
+    .profile-photo {
+      position: relative;
+      padding-left: 22px; /* absorb the negative shadow offset */
+    }
+
+    .profile-photo img {
+      width: 175px;
+      height: auto;
+      display: block;
+      position: relative;
+      z-index: 1;
+      box-shadow: -20px 20px 0 0 #2a2a2a;
+    }
+
+    /* Center: name + title */
+    .profile-info .name {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #1a1a1a;
+      margin-bottom: 16px;
+    }
+
+    .profile-info .title {
+      font-family: 'Open Sans', Arial, sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      color: #555;
+      line-height: 1.6;
+    }
+
+    /* Right: contact — no border/frame */
+    .contact-box {
+      padding: 0;
+      font-size: 13.5px;
+      line-height: 1.8;
+    }
+
+    .contact-box .contact-label {
+      font-size: 10.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: #888;
+      margin-bottom: 1px;
+      margin-top: 12px;
+    }
+
+    .contact-box .contact-label:first-child {
+      margin-top: 0;
+    }
+
+    .contact-box .contact-value {
+      color: #1a1a1a;
+      font-size: 13.5px;
+    }
+
+    /* contact links inherit global red→blue hover */
+    .contact-box a.contact-value {
+      color: var(--harvard-red);
+    }
+
+    .contact-box a.contact-value:hover {
+      color: var(--harvard-blue);
+    }
+
+    /* ── BIOGRAPHY ── */
+    .biography {
+      max-width: none;
+      margin: 0;
+      padding: 50px 158px 80px 355px;
+    }
+
+    .biography p {
+      font-family: 'Open Sans', Arial, sans-serif;
+      font-size: 15px;
+      font-weight: 300;
+      line-height: 2.0;
+      color: #3a3a3a;
+      margin-bottom: 30px;
+    }
+
+    .biography p:first-child {
+      margin-top: 12px;
+    }
+
+    .biography p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* The full PubMed sentence as a link */
+    .biography a.pubmed-link {
+      font-weight: 300;
+      color: var(--harvard-red);
+    }
+
+    .biography a.pubmed-link:hover {
+      color: var(--harvard-blue);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #fff;
+      color: #444;
+      padding: 28px 80px 32px;
+    }
+
+    .footer-inner {
+      max-width: none;
+      margin: 0;
+      border-top: 3px solid #444;
+      padding-top: 32px;
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+      margin: 0 78px;
+      padding-bottom: 20px;
+      border-bottom: 1.5px solid #d8d8d8;
+      flex-wrap: wrap;
+    }
+
+    .footer-logo img {
+      height: 72px;
+      width: auto;
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .footer-social a {
+      color: #555;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border: 1px solid #bbb;
+      border-radius: 50%;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .footer-social a:hover {
+      color: var(--harvard-red);
+      border-color: var(--harvard-red);
+    }
+
+    .footer-social svg {
+      width: 15px;
+      height: 15px;
+      fill: currentColor;
+    }
+
+    .footer-bottom {
+      padding-top: 36px;
+      margin: 0 78px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px 0;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .footer-address {
+      font-size: 13px;
+      line-height: 2.0;
+      color: #555;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 24px;
+      font-size: 13px;
+    }
+
+    .footer-links a {
+      color: #555;
+    }
+
+    .footer-links a:hover {
+      color: var(--harvard-red);
+    }
+
+    .footer-copyright {
+      width: 100%;
+      font-size: 12px;
+      color: #888;
+      margin-top: 28px;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .header-inner {
+        flex-wrap: wrap;
+        padding: 20px 20px 16px;
+      }
+      .dept-name {
+        max-width: 180px;
+        font-size: 1rem;
+      }
+      nav ul {
+        flex-wrap: wrap;
+        gap: 2px 0;
+      }
+      nav ul li a {
+        padding: 4px 10px 8px;
+      }
+      .hero {
+        padding: 40px 0 0 0;
+      }
+      .hero h1 {
+        font-size: 2.2rem;
+        margin-left: 20px;
+      }
+      .hero-divider {
+        margin: 20px 20px 0;
+      }
+      .profile-section {
+        grid-template-columns: 1fr;
+        padding: 36px 20px 0 20px;
+      }
+      .profile-photo {
+        padding-left: 24px;
+      }
+      .biography {
+        padding: 36px 20px 60px 20px;
+      }
+      footer {
+        padding: 24px 20px 28px;
+      }
+      .footer-top {
+        margin: 0;
+      }
+      .footer-bottom {
+        margin: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── HEADER ── -->
+  <header>
+    <div class="header-inner">
+      <div class="logo-group">
+        <a class="harvard-link" href="https://www.harvard.edu" target="_blank" rel="noopener">
+          <img class="harvard-logo" src="web_samples/harvard_main.png" alt="Harvard University" />
+        </a>
+        <div class="logo-divider"></div>
+        <a href="https://www.oeb.harvard.edu/" class="dept-name" target="_blank" rel="noopener">
+          Department of Organismic and Evolutionary Biology
+        </a>
+      </div>
+      <nav aria-label="Main navigation">
+        <ul>
+          <li><a href="https://www.oeb.harvard.edu/" target="_blank" rel="noopener">Home</a></li>
+          <li><a href="https://www.oeb.harvard.edu/academics" target="_blank" rel="noopener">Academics</a></li>
+          <li><a href="https://www.oeb.harvard.edu/research" target="_blank" rel="noopener">Research</a></li>
+          <li><a href="https://www.oeb.harvard.edu/people" target="_blank" rel="noopener">People</a></li>
+          <li><a href="https://www.oeb.harvard.edu/news-events" target="_blank" rel="noopener">News &amp; Events</a></li>
+          <li><a href="https://www.oeb.harvard.edu/oeb-seminars" target="_blank" rel="noopener">OEB Seminars</a></li>
+          <li><a href="https://www.oeb.harvard.edu/about" target="_blank" rel="noopener">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ── HERO ── -->
+  <section class="hero">
+    <h1>Katherine Beckett, Ph.D.</h1>
+    <div class="hero-divider"></div>
+  </section>
+
+  <!-- ── PROFILE SECTION ── -->
+  <div class="profile-section">
+
+    <!-- Left: photo -->
+    <div class="profile-photo">
+      <img src="web_samples/header.jpg" alt="Katherine Beckett, Ph.D." />
+    </div>
+
+    <!-- Center: name + title -->
+    <div class="profile-info">
+      <p class="name">Katherine Beckett, Ph.D.</p>
+      <p class="title">Associate Professor of Organismic and Evolutionary Biology</p>
+    </div>
+
+    <!-- Right: contact (no frame) -->
+    <div class="contact-box">
+      <p class="contact-label">Office</p>
+      <p class="contact-value">BL-0334</p>
+
+      <p class="contact-label">Email</p>
+      <a class="contact-value" href="mailto:beckett@oeb.harvard.edu">beckett@oeb.harvard.edu</a>
+
+      <p class="contact-label">Lab</p>
+      <a class="contact-value" href="https://castle.fandom.com/wiki/Castle" target="_blank" rel="noopener">Beckett Lab</a>
+    </div>
+
+  </div>
+
+  <!-- ── BIOGRAPHY & RESEARCH ── -->
+  <div class="biography">
+    <p>Katherine Beckett is an Associate Professor in the Department of Organismic and Evolutionary Biology at Harvard University.</p>
+
+    <p>Dr. Beckett received her undergraduate degree in Biological Sciences from Stanford University and her Ph.D. in Ecology and Evolutionary Biology from Columbia University in 2008. Her doctoral research in the laboratory of Professor Michael Royce examined the molecular basis of host range expansion in RNA viruses, identifying conserved mutational pathways through which generalist pathogens emerge from specialist ancestral lineages. Following her doctorate, Dr. Beckett held a research appointment with the United States Department of Defense. She joined the Harvard faculty in 2013.</p>
+
+    <p>The Beckett Laboratory investigates the molecular mechanisms underlying evolutionary change in biological systems, with particular emphasis on pathogen evolution, host-pathogen coevolution, and the genomic architecture of adaptive divergence. Ongoing projects include phylogenomic reconstruction of ancestral pathogen lineages, molecular clock modeling in rapidly evolving genomes, and the population genetics of virulence trait evolution.</p>
+
+    <p><a class="pubmed-link" href="https://www.imdb.com/name/nm1065664/" target="_blank" rel="noopener">For a complete list of published works, go to PubMed</a></p>
+  </div>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-logo">
+          <a href="https://www.fas.harvard.edu/" target="_blank" rel="noopener">
+            <img src="web_samples/harvard_artscience.png" alt="Harvard Faculty of Arts and Sciences" />
+          </a>
+        </div>
+        <div class="footer-social">
+          <!-- Facebook -->
+          <a href="https://www.facebook.com/Harvard/" target="_blank" rel="noopener" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987H7.898V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>
+          </a>
+          <!-- LinkedIn -->
+          <a href="https://www.linkedin.com/school/harvard-university/" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          </a>
+          <!-- Instagram -->
+          <a href="https://www.instagram.com/harvard/" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+          </a>
+          <!-- YouTube -->
+          <a href="https://www.youtube.com/harvard" target="_blank" rel="noopener" aria-label="YouTube">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-address">
+          The Department of Organismic and Evolutionary Biology<br />
+          26 Oxford Street<br />
+          Cambridge, MA 02138
+        </div>
+        <div class="footer-links">
+          <a href="https://accessibility.harvard.edu/" target="_blank" rel="noopener">Accessibility</a>
+          <a href="https://hms.harvard.edu/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a>
+          <a href="https://accessibility.huit.harvard.edu/digital-accessibility-policy" target="_blank" rel="noopener">Digital Accessibility</a>
+          <a href="https://www.oeb.harvard.edu/contact-us" target="_blank" rel="noopener">Contact Us</a>
+        </div>
+        <p class="footer-copyright">© 2015 by the President and Fellows of Harvard College</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
